@@ -1,0 +1,76 @@
+/* src/index.css */
+
+/* =========================================
+   1. CSS VARIABLES (Your Brand Theme)
+========================================= */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --bg-light: #f3f4f6;
+    --white: #ffffff;
+    --border-radius: 8px;
+    --input-border: #d1d5db;
+    --danger-color: #ef4444;
+}
+
+#root {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* =========================================
+   2. GLOBAL RESETS
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   3. BASE BODY STYLES
+========================================= */
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    
+    /* This flexbox setup guarantees the Footer always stays at the bottom */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   4. GLOBAL UTILITY CLASSES
+========================================= */
+
+/* The primary button used across Shop, Cart, Login, and Register */
+.index-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 0.85rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.index-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* A modifier class if a button needs to stretch 100% of its container (like in forms) */
+.index-btn-block {
+    display: block;
+    width: 100%;
+}

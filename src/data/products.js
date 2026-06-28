@@ -1,0 +1,116 @@
+// Category image maps using Unsplash for real product visuals
+const categoryImages = {
+  Electronics: [
+    "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80",
+    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80",
+    "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80",
+    "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80",
+    "https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=400&q=80",
+    "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&q=80",
+    "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400&q=80",
+    "https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400&q=80",
+    "https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?w=400&q=80",
+    "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80",
+  ],
+  Clothing: [
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80",
+    "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80",
+    "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80",
+    "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=400&q=80",
+    "https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=400&q=80",
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80",
+    "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=400&q=80",
+    "https://images.unsplash.com/photo-1604176354204-9268737828e4?w=400&q=80",
+    "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&q=80",
+    "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=80",
+  ],
+  "Home Decor": [
+    "https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=400&q=80",
+    "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=400&q=80",
+    "https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=400&q=80",
+    "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&q=80",
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80",
+    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&q=80",
+    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80",
+    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=80",
+    "https://images.unsplash.com/photo-1594026112284-02bb6f3352fe?w=400&q=80",
+    "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&q=80",
+  ],
+  Fitness: [
+    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80",
+    "https://images.unsplash.com/photo-1601422407692-ec4eeec1d9b3?w=400&q=80",
+    "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=400&q=80",
+    "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&q=80",
+    "https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=400&q=80",
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80",
+    "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80",
+    "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&q=80",
+    "https://images.unsplash.com/photo-1600881333168-2ef49b341f30?w=400&q=80",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80",
+  ],
+};
+
+const catCounters = {};
+
+function getImage(category) {
+  catCounters[category] = catCounters[category] ?? 0;
+  const imgs = categoryImages[category] || categoryImages["Electronics"];
+  const img = imgs[catCounters[category] % imgs.length];
+  catCounters[category]++;
+  return img;
+}
+
+export const products = [
+  { id: 1, title: "AeroGlide Wireless Mouse", description: "Ergonomic 2.4GHz wireless mouse with adjustable DPI and silent clicks.", price: 29.99, category: "Electronics", rating: 4.5, stock: 120 },
+  { id: 2, title: "NovaSound Bluetooth Headphones", description: "Over-ear noise-canceling headphones with up to 40 hours of battery life.", price: 89.99, category: "Electronics", rating: 4.7, stock: 45 },
+  { id: 3, title: "LumixCharge Mechanical Keyboard", description: "RGB backlit mechanical keyboard with hot-swappable tactile blue switches.", price: 64.50, category: "Electronics", rating: 4.3, stock: 60 },
+  { id: 4, title: "UltraView 27-Inch Monitor", description: "4K UHD IPS computer monitor with ultra-thin bezels and AMD FreeSync.", price: 249.99, category: "Electronics", rating: 4.6, stock: 18 },
+  { id: 5, title: "StreamPulse USB Microphone", description: "Cardioid condenser microphone perfect for streaming, podcasting, and gaming.", price: 49.99, category: "Electronics", rating: 4.4, stock: 75 },
+  { id: 6, title: "Classic Cotton Crewneck T-Shirt", description: "100% organic cotton t-shirt designed for maximum breathable daily wear.", price: 19.99, category: "Clothing", rating: 4.2, stock: 200 },
+  { id: 7, title: "UrbanFit Denim Jacket", description: "Timeless button-up denim jacket with a relaxed fit and dual chest pockets.", price: 59.99, category: "Clothing", rating: 4.5, stock: 85 },
+  { id: 8, title: "FlexStride Running Shoes", description: "Lightweight mesh running shoes with high-rebound cushioning soles.", price: 79.50, category: "Clothing", rating: 4.8, stock: 40 },
+  { id: 9, title: "CozyKnit Woolen Scarf", description: "Ultra-soft merino wool winter scarf styled with classic fringe borders.", price: 24.99, category: "Clothing", rating: 4.1, stock: 110 },
+  { id: 10, title: "ActiveChic High-Waisted Leggings", description: "Squat-proof, moisture-wicking yoga pants featuring hidden waistband pockets.", price: 34.99, category: "Clothing", rating: 4.6, stock: 150 },
+  { id: 11, title: "Minimalist Ceramic Flower Vase", description: "Matte finish ceramic vase designed for contemporary, nordic home aesthetics.", price: 22.00, category: "Home Decor", rating: 4.3, stock: 95 },
+  { id: 12, title: "AromaMist Essential Oil Diffuser", description: "Ultrasonic cool mist humidifier with 7-color ambient LED lighting modes.", price: 27.99, category: "Home Decor", rating: 4.5, stock: 65 },
+  { id: 13, title: "Plush Velvet Throw Pillow Case", description: "Pack of 2 luxury soft accent covers utilizing heavy-duty hidden zippers.", price: 15.99, category: "Home Decor", rating: 4.2, stock: 130 },
+  { id: 14, title: "Scented Soy Wax Candle Trio", description: "Hand-poured lavender, vanilla, and eucalyptus natural clean-burning candles.", price: 19.50, category: "Home Decor", rating: 4.7, stock: 80 },
+  { id: 15, title: "GeoWeave Boho Area Rug", description: "Woven geometric floor rug matching accent tassels for living rooms.", price: 45.00, category: "Home Decor", rating: 4.4, stock: 25 },
+  { id: 16, title: "IronCore Adjustable Dumbbells", description: "All-in-one dumbbell pair system selecting variable custom training weights.", price: 189.99, category: "Fitness", rating: 4.8, stock: 20 },
+  { id: 17, title: "EcoGrip TPE Yoga Mat", description: "6mm thick dual-sided non-slip fitness mat tracking alignment guide markings.", price: 32.99, category: "Fitness", rating: 4.6, stock: 105 },
+  { id: 18, title: "HydroPeak Insulated Water Bottle", description: "Double-wall vacuum flask holding ice cold fluids for 24 continuous hours.", price: 21.99, category: "Fitness", rating: 4.7, stock: 140 },
+  { id: 19, title: "FitBand Pro Fitness Tracker", description: "Smart health wristwatch real-time recording continuous steps and sleep status.", price: 49.50, category: "Fitness", rating: 4.3, stock: 90 },
+  { id: 20, title: "PowerStretch Resistance Bands", description: "Set of 5 heavy-duty latex bands extending full-body home gym exercises.", price: 14.99, category: "Fitness", rating: 4.5, stock: 175 },
+  { id: 21, title: "HyperDrive 1TB Portable SSD", description: "Ultra-fast external solid state drive featuring USB 3.2 gen transfer protocols.", price: 109.99, category: "Electronics", rating: 4.7, stock: 55 },
+  { id: 22, title: "ClearWave HD Webcam", description: "1080p widescreen desktop camera integrating automatic low light correction.", price: 39.99, category: "Electronics", rating: 4.2, stock: 70 },
+  { id: 23, title: "TitanBase Laptop Cooling Pad", description: "Aerodynamic dynamic base hosting triple fans keeping performance laptops cold.", price: 24.99, category: "Electronics", rating: 4.4, stock: 40 },
+  { id: 24, title: "SonicBoom Mini Soundbar", description: "Compact Bluetooth computer soundbar optimizing deep bass stereo systems.", price: 45.00, category: "Electronics", rating: 4.3, stock: 35 },
+  { id: 25, title: "ChargeGrid Qi Wireless Pad", description: "Fast charging 15W smartphone station deploying smart device temperature controls.", price: 19.99, category: "Electronics", rating: 4.1, stock: 115 },
+  { id: 26, title: "BreezeFit Linen Button-Down", description: "Lightweight breathable linen blend summer dress shirt built long-sleeved.", price: 39.99, category: "Clothing", rating: 4.4, stock: 65 },
+  { id: 27, title: "TerraWarm Puffer Vest", description: "Water-resistant quilted outerwear vest containing insulation zip layers.", price: 49.99, category: "Clothing", rating: 4.5, stock: 50 },
+  { id: 28, title: "OmniSoft Lounge Joggers", description: "Premium fleece sweatpants tailoring casual tapering stretch ankles cuffs.", price: 34.50, category: "Clothing", rating: 4.6, stock: 90 },
+  { id: 29, title: "Solis UV Polarized Sunglasses", description: "Classic aviator shape sun-blockers minimizing heavy travel glares safely.", price: 28.00, category: "Clothing", rating: 4.3, stock: 120 },
+  { id: 30, title: "RetroCanvas High-Top Sneakers", description: "Durable vintage canvas skater shoes featuring vulcanized rubber traction.", price: 54.99, category: "Clothing", rating: 4.7, stock: 70 },
+  { id: 31, title: "LunaPhase Wall Hanging Macrame", description: "Handcrafted woven cotton tapestry introducing boho patterns beautifully.", price: 18.99, category: "Home Decor", rating: 4.5, stock: 45 },
+  { id: 32, title: "EmberGlow Table Lantern Set", description: "Industrial black metal bedside cage frames accepting amber filament lights.", price: 38.50, category: "Home Decor", rating: 4.4, stock: 30 },
+  { id: 33, title: "VerdantLife Faux Monstera Plant", description: "Lifelike artificial potted tropical split leaf plant decorating indoor corners.", price: 42.00, category: "Home Decor", rating: 4.6, stock: 40 },
+  { id: 34, title: "ZenStone Desktop Fountain", description: "Relaxing water trickle tier system fitted adjustable quiet pumps.", price: 29.99, category: "Home Decor", rating: 4.1, stock: 55 },
+  { id: 35, title: "ChronoCraft Wooden Wall Clock", description: "Non-ticking silent quartz mechanism embedded rustic natural walnut wood.", price: 31.25, category: "Home Decor", rating: 4.3, stock: 60 },
+  { id: 36, title: "SwiftSkip Speed Jump Rope", description: "Tangle-free steel cable speed jump rope hosting smooth ball bearings.", price: 11.99, category: "Fitness", rating: 4.5, stock: 210 },
+  { id: 37, title: "ApexGrip Ab Roller Wheel", description: "Wide wheel design format abdominal carver packing stability rubber treads.", price: 17.99, category: "Fitness", rating: 4.4, stock: 85 },
+  { id: 38, title: "DeepRelief Foam Massage Roller", description: "High density EVA trigger points massage grid easing sore back muscle tissues.", price: 23.50, category: "Fitness", rating: 4.6, stock: 95 },
+  { id: 39, title: "ProGrip Weightlifting Gloves", description: "Padded gym training gloves adding integrated elastic wrap support structures.", price: 15.99, category: "Fitness", rating: 4.2, stock: 130 },
+  { id: 40, title: "AeroStep Cardio Fitness Platform", description: "Non-slip surface aerobic stepper adjustment riser blocking blocks safely.", price: 36.99, category: "Fitness", rating: 4.3, stock: 40 },
+  { id: 41, title: "OptiNet Wi-Fi 6 Router", description: "Dual-band smart router broadcasting massive streaming signals effortlessly.", price: 79.99, category: "Electronics", rating: 4.5, stock: 50 },
+  { id: 42, title: "LumiDesk LED Architect Lamp", description: "Clamping swing arm study light offering multi-step dimming temperatures custom.", price: 34.99, category: "Electronics", rating: 4.6, stock: 65 },
+  { id: 43, title: "SoundBuds True Wireless ANC", description: "Compact smart touch bluetooth pods dropping water sweatproof sealing guards.", price: 55.00, category: "Electronics", rating: 4.4, stock: 110 },
+  { id: 44, title: "EnduroCharge 20K Power Bank", description: "Heavy capacity external power brick housing smart safety multi-port allocations.", price: 29.99, category: "Electronics", rating: 4.7, stock: 140 },
+  { id: 45, title: "PortaHub 7-in-1 USB-C Dock", description: "Aluminum media connector delivering HDMI adapters alongside SD card speeds.", price: 26.50, category: "Electronics", rating: 4.3, stock: 85 },
+  { id: 46, title: "ThermaShield Windbreaker Hoodie", description: "All-weather lightweight ripstop shell cutting cold outdoor damp breezes.", price: 45.99, category: "Clothing", rating: 4.5, stock: 55 },
+  { id: 47, title: "StratoWalk Cushioned Socks Set", description: "Pack of 5 compression arch socks saving running heel impact fatigue.", price: 14.50, category: "Clothing", rating: 4.4, stock: 250 },
+  { id: 48, title: "PrismGlass Geometric Terrarium", description: "Tabletop brass faceted metal frame displaying succulent garden plants tiny.", price: 21.00, category: "Home Decor", rating: 4.6, stock: 60 },
+  { id: 49, title: "AeroWeave Knit Throw Blanket", description: "Lightweight breathable couch tassel blanket woven from cozy chenille yarns.", price: 26.99, category: "Home Decor", rating: 4.3, stock: 70 },
+  { id: 50, title: "SteadyCore Balance Ball Pro", description: "Anti-burst heavy weight stability posture yoga ball shipping foot pumps.", price: 19.99, category: "Fitness", rating: 4.5, stock: 100 },
+].map((p) => ({ ...p, image: getImage(p.category) }));
+
+export const categories = [...new Set(products.map((p) => p.category))];
